@@ -1,0 +1,13 @@
+[project]
+name = "unified-blender-mcp"
+version = "1.0.0"
+description = "Unified single-port Blender MCP server combining safe code execution, asset libraries, structured modeling, 3D-print checks, and universal stdio + Streamable HTTP (/mcp) connectors."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+    "mcp>=1.26.0,<2",
+]
+
+[project.scripts]
+unified-blender-mcp = "unified_mcp:main"

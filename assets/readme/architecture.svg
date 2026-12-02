@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-label="Arsitektur Unified Blender MCP — Dual transport stdio dan Streamable HTTP menuju 1 port Blender 9876">
+  <title>Arsitektur Unified Blender MCP</title>
+  <rect width="1200" height="390" rx="20" fill="#0D1117" stroke="#2A3444" stroke-width="2"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="44" y="48" fill="#F8FAFC" font-size="24" font-weight="700">Arsitektur 1-Port Dual-Transport</text>
+    <text x="44" y="76" fill="#94A3B8" font-size="18">Semua fitur dari dua repo berjalan lewat satu socket addon Blender (127.0.0.1:9876)</text>
+
+    <!-- Column 1: AI Clients -->
+    <rect x="44" y="106" width="286" height="114" rx="14" fill="#161E2E" stroke="#38BDF8" stroke-width="1.8"/>
+    <text x="64" y="140" fill="#7DD3FC" font-size="20" font-weight="700">Remote AI / Connector</text>
+    <text x="64" y="170" fill="#CBD5E1" font-size="18">Gemini Web · ChatGPT · n8n</text>
+    <text x="64" y="198" fill="#94A3B8" font-size="18">Cloudflare / ngrok HTTPS</text>
+
+    <rect x="44" y="242" width="286" height="114" rx="14" fill="#161E2E" stroke="#A78BFA" stroke-width="1.8"/>
+    <text x="64" y="276" fill="#C4B5FD" font-size="20" font-weight="700">Local AI / IDE</text>
+    <text x="64" y="306" fill="#CBD5E1" font-size="18">Antigravity · Claude · Cursor</text>
+    <text x="64" y="334" fill="#94A3B8" font-size="18">Native stdio transport</text>
+
+    <!-- Arrows Col 1 -> Col 2 -->
+    <line x1="330" y1="163" x2="404" y2="195" stroke="#38BDF8" stroke-width="2.5"/>
+    <polygon points="408,197 394,199 399,187" fill="#38BDF8"/>
+    <line x1="330" y1="299" x2="404" y2="265" stroke="#A78BFA" stroke-width="2.5"/>
+    <polygon points="408,263 399,274 394,262" fill="#A78BFA"/>
+
+    <!-- Column 2: Unified MCP Server -->
+    <rect x="412" y="106" width="388" height="250" rx="16" fill="#131B26" stroke="#34D399" stroke-width="2"/>
+    <text x="434" y="142" fill="#6EE7B7" font-size="22" font-weight="800">unified_mcp.py</text>
+    <text x="434" y="170" fill="#94A3B8" font-size="18">FastMCP · :9878 /mcp &amp; stdio · 0 Telemetry</text>
+
+    <rect x="434" y="188" width="344" height="44" rx="10" fill="#1E293B"/>
+    <text x="450" y="216" fill="#E2E8F0" font-size="18">AST safe_mode (ON) · Session Recorder</text>
+
+    <rect x="434" y="242" width="344" height="44" rx="10" fill="#1E293B"/>
+    <text x="450" y="270" fill="#E2E8F0" font-size="18">15 Unified Tools (Code + Structured + 3D Print)</text>
+
+    <rect x="434" y="296" width="344" height="44" rx="10" fill="#1E293B"/>
+    <text x="450" y="324" fill="#FDE68A" font-size="18">760 Local FDM Design Rules (Offline JSON)</text>
+
+    <!-- Arrow Col 2 -> Col 3 -->
+    <line x1="800" y1="231" x2="872" y2="231" stroke="#EA7600" stroke-width="3"/>
+    <polygon points="878,231 864,224 864,238" fill="#EA7600"/>
+
+    <!-- Column 3: Blender -->
+    <rect x="882" y="138" width="274" height="186" rx="16" fill="#1A1612" stroke="#EA7600" stroke-width="2"/>
+    <text x="904" y="178" fill="#FDBA74" font-size="22" font-weight="800">Blender Addon</text>
+    <text x="904" y="210" fill="#E2E8F0" font-size="19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">127.0.0.1:9876</text>
+    <text x="904" y="244" fill="#CBD5E1" font-size="18">Single TCP JSON Socket</text>
+    <text x="904" y="274" fill="#94A3B8" font-size="18">bpy · bmesh · Viewport</text>
+    <text x="904" y="302" fill="#94A3B8" font-size="18">Poly Haven · Sketchfab</text>
+  </g>
+</svg>
