@@ -1,61 +1,103 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="Unified Blender MCP — Single-port Blender MCP server for Gemini Web, ChatGPT, Claude, Cursor, Antigravity, and n8n" width="100%" />
+  <img src="assets/readme/hero.svg" alt="Unified Blender MCP: Single-port Blender MCP server for Gemini Web, ChatGPT, Claude, Cursor, Antigravity, and n8n" width="100%" />
 </p>
 
-**Unified Blender MCP** menggabungkan eksekusi kode & asset library dari [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) dengan structured modeling, 3D-print checks, 760 local FDM design rules, dan Streamable HTTP connector dari [`seehiong/blender-mcp-bridge`](https://github.com/seehiong/blender-mcp-bridge). Semua fitur berjalan lewat **1 port Blender (`9876`)** tanpa telemetry.
+**Unified Blender MCP** menghubungkan **Blender** ke AI seperti **Gemini Web, ChatGPT, Claude, Cursor, Antigravity, dan n8n** sehingga AI bisa membuat objek 3D, mengatur material, mengecek kelayakan 3D printing, mencari asset Poly Haven/Sketchfab, hingga mengekspor model (STL/GLB/OBJ/FBX) langsung di Blender Anda.
 
-## Quickstart
+Proyek ini menggabungkan fitur dari [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) dan [`seehiong/blender-mcp-bridge`](https://github.com/seehiong/blender-mcp-bridge) dalam **satu addon, satu port Blender (`9876`), dan nol telemetry**.
 
-### Prasyarat & Install Addon Blender (Sudah Termasuk di Repo)
-1. Clone repo ini:
-   ```powershell
-   git clone https://github.com/AdikaRafi/unified-blender-mcp.git
-   cd unified-blender-mcp
-   ```
-2. **Install Addon di Blender** (hanya sekali):
-   - Buka Blender > **Edit > Preferences > Add-ons > Install from Disk...** (ikon panah kanan atas di Blender 4.2+ atau tombol **Install...** di Blender 3.x/4.1).
-   - Pilih file `addon/addon.py` dari repo ini.
-   - Centang **Interface: MCP for Blender** untuk mengaktifkannya.
-   - Di 3D Viewport tekan `N` > tab **MCP for Blender** > pastikan server aktif di port `9876` (**Start MCP Server**).
-3. Install **[uv](https://docs.astral.sh/uv/)** dan **`cloudflared`** (gratis tanpa akun) atau **`ngrok`** jika dipakai lewat Remote Connector (Gemini Web / ChatGPT / n8n):
+---
+
+## Panduan Lengkap dari Awal (Untuk Pemula / Windows)
+
+Ikuti langkah 1 sampai 5 secara berurutan. Tidak perlu paham coding dan tidak wajib punya Git.
+
+### Langkah 1: Download Proyek Ini
+
+Pilih salah satu cara:
+
+- **Cara termudah (tanpa Git):**
+  1. Buka halaman repo ini di GitHub, klik tombol hijau **Code** > **Download ZIP**.
+  2. Ekstrak file `unified-blender-mcp-main.zip` ke folder mana saja (misalnya di `D:\BlenderMCP\`).
+- **Atau via Git (jika sudah terpasang):**
+  ```powershell
+  git clone https://github.com/AdikaRafi/unified-blender-mcp.git
+  ```
+
+### Langkah 2: Install Alat Pendukung (Sekali Saja)
+
+Buka **PowerShell** (klik Start > ketik `PowerShell` > Enter), lalu jalankan 2 perintah ini satu per satu:
 
 ```powershell
-# Install uv & cloudflared di Windows (sekali saja)
 winget install --id astral-sh.uv -e
 winget install --id Cloudflare.cloudflared -e
 ```
 
-### 1. Remote Connector (Gemini Web, ChatGPT, n8n)
+- `uv` dipakai untuk menjalankan server Python otomatis tanpa perlu repot install library satu-satu.
+- `cloudflared` dipakai untuk membuat link HTTPS gratis (tanpa perlu buat akun) agar **Gemini Web / ChatGPT** bisa terhubung ke Blender di komputer Anda.
 
-Jalankan server HTTP `/mcp` beserta Cloudflare Quick Tunnel:
+> **Penting:** Setelah kedua instalasi selesai, **tutup jendela PowerShell** lalu buka jendela PowerShell baru supaya perintah `uv` dan `cloudflared` terbaca oleh Windows.
+
+*(Opsional: jika Anda lebih suka memakai **ngrok** daripada Cloudflare, install `winget install --id Ngrok.Ngrok -e`, lalu daftarkan token sekali dengan `ngrok config add-authtoken <TOKEN_ANDA>`.)*
+
+### Langkah 3: Pasang Addon di Blender (Sekali Saja)
+
+Addon Blender sudah tersedia langsung di dalam folder proyek ini (`addon/addon.py`):
+
+1. Buka aplikasi **Blender**.
+2. Masuk ke menu **Edit** > **Preferences** > **Add-ons**.
+3. Install file addon:
+   - **Blender 4.2 ke atas:** klik ikon panah kecil di pojok kanan atas panel Add-ons > pilih **Install from Disk...**
+   - **Blender 3.x / 4.1:** klik tombol **Install...** di kanan atas.
+4. Cari folder proyek hasil ekstrak tadi, buka folder `addon`, lalu pilih file **`addon.py`** > klik **Install Add-on**.
+5. Centang kotak **Interface: MCP for Blender** agar aktif.
+6. Kembali ke tampilan 3D Viewport Blender, tekan tombol **`N`** di keyboard untuk membuka panel samping kanan.
+7. Klik tab **MCP for Blender** > pastikan port adalah **`9876`** > klik **Start MCP Server** (jika belum berjalan).
+
+### Langkah 4: Jalankan Bridge & Tunnel
+
+1. Buka folder hasil ekstrak (`unified-blender-mcp-main`) di File Explorer.
+2. Klik address bar di atas, ketik **`powershell`**, lalu tekan **Enter** (PowerShell akan terbuka langsung di dalam folder tersebut).
+3. Jalankan perintah ini:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File start.ps1
 ```
 
-Salin URL `https://<random>.trycloudflare.com` yang muncul, tambahkan `/mcp` di belakangnya, lalu masukkan ke:
-- **Gemini Web:** *Konektor > + Kustom > URL Server MCP* (`https://<random>.trycloudflare.com/mcp`)
-- **n8n / ChatGPT / MCP Remote Client:** arahkan ke URL `/mcp` yang sama.
+4. Tunggu beberapa detik sampai muncul kotak hijau/putih berisi link Cloudflare seperti contoh ini:
+   ```text
+   https://contoh-random-kata.trycloudflare.com
+   ```
+5. **Biarkan jendela PowerShell ini tetap terbuka** selama Anda memakai AI + Blender. Jika sudah selesai nanti, cukup tekan `Ctrl + C` atau tutup jendela ini.
 
-Opsi `start.ps1`:
+> **Tips keamanan:** Jika ingin link publik lebih aman (path acak `/mcp-<kode>`), jalankan:
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File start.ps1 -SecretPath
+> ```
+> Jika memakai ngrok:
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File start.ps1 -Provider ngrok
+> ```
 
-```powershell
-# Path acak (/mcp-<hex>) agar URL tunnel publik sulit ditebak
-powershell -ExecutionPolicy Bypass -File start.ps1 -SecretPath
+### Langkah 5: Hubungkan ke AI Pilihan Anda
 
-# Gunakan ngrok sebagai pengganti Cloudflare Tunnel
-powershell -ExecutionPolicy Bypass -File start.ps1 -Provider ngrok
+#### A. Gemini Web (`gemini.google.com`)
+1. Buka [gemini.google.com](https://gemini.google.com).
+2. Buka menu **Setelan / Konektor** > klik **+ Kustom** (Terhubung ke server MCP).
+3. Pada kolom **URL Server MCP**, masukkan link Cloudflare dari Langkah 4 lalu **tambahkan `/mcp` di belakangnya** (tanpa garis miring di ujung):
+   ```text
+   https://contoh-random-kata.trycloudflare.com/mcp
+   ```
+   *(Jika tadi memakai `-SecretPath`, gunakan path `/mcp-xxxxxxxx` persis seperti yang tercetak di PowerShell.)*
+4. Klik **Berikutnya** dan selesaikan koneksi.
+5. **Coba prompt pertama Anda di Gemini:**
+   > "Cek isi scene Blender saya sekarang, lalu buat meja kayu sederhana dengan 4 kaki dan beri warna cokelat."
 
-# Rekam semua tool call ke file JSON untuk audit atau replay
-powershell -ExecutionPolicy Bypass -File start.ps1 -Record session.json
+#### B. ChatGPT / n8n / Remote MCP Client Lain
+Gunakan URL yang sama persis (`https://<domain-tunnel>/mcp`) dengan transport **Streamable HTTP**.
 
-# Jalankan lokal di http://127.0.0.1:9878/mcp tanpa tunnel
-powershell -ExecutionPolicy Bypass -File start.ps1 -Provider local
-```
-
-### 2. Local IDE & Desktop Client (`stdio`)
-
-Untuk Antigravity, Claude Desktop, Claude Code, Cursor, atau Codex, tambahkan konfigurasi berikut (ganti `/path/to/unified-blender-mcp` dengan lokasi folder repo):
+#### C. Antigravity, Claude Desktop, Claude Code, Cursor, atau Codex (Lokal `stdio`)
+Untuk aplikasi AI desktop/IDE di komputer yang sama, Anda tidak butuh tunnel. Cukup tambahkan konfigurasi ini ke file pengaturan MCP client Anda (ganti path sesuai lokasi folder Anda):
 
 ```json
 {
@@ -66,7 +108,7 @@ Untuk Antigravity, Claude Desktop, Claude Code, Cursor, atau Codex, tambahkan ko
         "run",
         "--with",
         "mcp>=1.26.0,<2",
-        "/path/to/unified-blender-mcp/unified_mcp.py",
+        "D:/BlenderMCP/unified-blender-mcp-main/unified_mcp.py",
         "--transport",
         "stdio"
       ]
@@ -75,17 +117,18 @@ Untuk Antigravity, Claude Desktop, Claude Code, Cursor, atau Codex, tambahkan ko
 }
 ```
 
-### 3. Verifikasi Lokal (Tanpa Membuka Blender)
+---
 
-```powershell
-uv run --with "mcp>=1.26.0,<2" unified_mcp.py --self-test
-```
+## Troubleshooting (Jika Muncul Error)
 
-Output yang diharapkan:
-```text
-UNIFIED_SELF_TEST_OK tools=15 safe_mode=True design_rules=OK
-Loaded 760 design rules from .../data/design-rules.json
-```
+| Masalah | Penyebab & Cara Mengatasi |
+| :--- | :--- |
+| `'git' is not recognized` | Tidak masalah. Gunakan **Download ZIP** di Langkah 1. |
+| `'uv'` atau `'cloudflared' is not recognized` | Tutup PowerShell lalu buka ulang setelah `winget install`. Jika masih gagal, restart Windows. |
+| `Unable to reach the origin service ... 127.0.0.1:9878` | Pastikan memakai `start.ps1` versi terbaru dan cek pesan error di atas baris tunnel. Pastikan tidak ada program lain memakai port `9878`. |
+| AI menjawab `Blender connection error (127.0.0.1:9876)` | Blender belum terbuka atau addon belum dinyalakan. Tekan `N` di Blender > tab **MCP for Blender** > klik **Start MCP Server**. |
+| Gemini Web gagal konek ke URL | Pastikan link diawali `https://` dan diakhiri `/mcp` (bukan `/` saja dan bukan `/mcp/`). Pastikan jendela PowerShell `start.ps1` masih terbuka. |
+| `Safe mode blocked: ...` | Fitur keamanan `safe_mode` memblokir kode berbahaya (`os`, `subprocess`, dll.). Minta AI menulis ulang hanya dengan `bpy`/`bmesh`. |
 
 ---
 
@@ -97,7 +140,7 @@ Loaded 760 design rules from .../data/design-rules.json
 | Structured modeling, material, 3D-print & export | Tidak | Ya | **Ya** (lewat port `9876`) |
 | 760 FDM 3D-print design rules (offline lokal) | Tidak | Ya | **Ya** (`data/design-rules.json`) |
 | Asset library (Poly Haven, Poly Pizza, Sketchfab) | Ya | Tidak | **Ya** |
-| Streamable HTTP `/mcp` (Gemini Web, ChatGPT, n8n) | Tidak | Ya | **Ya** (bebas `421` tunnel) |
+| Streamable HTTP `/mcp` (Gemini Web, ChatGPT, n8n) | Tidak | Ya | **Ya** (siap tunnel, bebas `421`) |
 | Native `stdio` (Antigravity, Claude, Cursor) | Ya | Tidak | **Ya** |
 | Jumlah port Blender dibutuhkan | 1 (`9876`) | 1 (`8888`) | **1 (`9876`)** |
 | Telemetry / Supabase | Opt-in | 0 | **0** |
@@ -110,7 +153,7 @@ Loaded 760 design rules from .../data/design-rules.json
   <img src="assets/readme/architecture.svg" alt="Arsitektur Unified Blender MCP: Remote AI dan Local AI terhubung ke unified_mcp.py lalu ke satu port Blender 9876" width="100%" />
 </p>
 
-Semua tool terstruktur (`create_primitive`, `transform_object`, `add_modifier`, `assign_material`, `check_3d_print`, `export_model`) dieksekusi secara deterministik lewat satu socket TCP addon Blender (`127.0.0.1:9876`), sehingga tidak perlu menginstal dua addon atau membuka dua port berbeda.
+Semua tool terstruktur (`create_primitive`, `transform_object`, `add_modifier`, `assign_material`, `check_3d_print`, `export_model`) berjalan deterministik lewat satu socket TCP addon Blender (`127.0.0.1:9876`), sehingga cukup satu addon dan satu port saja.
 
 ---
 
@@ -141,11 +184,15 @@ Semua tool terstruktur (`create_primitive`, `transform_object`, `add_modifier`, 
 
 ---
 
-## Keamanan & Privasi
+## Keamanan, Privasi & Verifikasi
 
-- **`safe_mode` aktif secara default:** `execute_blender_code` melewati validator AST [vendor/safe_mode.py](vendor/safe_mode.py) yang memblokir `os`, `sys`, `subprocess`, `socket`, `numpy`, dunder escape, dan operator eksekusi skrip. Gunakan `--unsafe` hanya di lingkungan lokal tepercaya.
-- **0 Telemetry:** Tidak ada pengumpulan prompt, UUID, screenshot, atau koneksi ke Supabase/server eksternal.
-- **Keamanan Tunnel Publik:** Gunakan `-SecretPath` agar endpoint memakai path acak (`/mcp-<hex>`), lalu tutup terminal (`Ctrl+C`) setelah selesai.
+- **`safe_mode` aktif secara default:** `execute_blender_code` melewati validator AST [vendor/safe_mode.py](vendor/safe_mode.py) yang memblokir `os`, `sys`, `subprocess`, `socket`, `numpy`, dan operator eksekusi skrip.
+- **0 Telemetry:** Tidak mengirim prompt, UUID, screenshot, atau data scene ke server eksternal mana pun.
+- **Verifikasi cepat (tanpa membuka Blender):**
+  ```powershell
+  uv run --with "mcp>=1.26.0,<2" unified_mcp.py --self-test
+  ```
+  Harus menampilkan `UNIFIED_SELF_TEST_OK tools=15 safe_mode=True design_rules=OK`.
 
 ---
 
@@ -176,7 +223,7 @@ unified-blender-mcp/
 
 Proyek ini dikembangkan dengan merujuk, menganalisis, dan menggabungkan konsep serta komponen open-source dari dua repositori GitHub berikut:
 
-1. **[ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)** *(GPL-3.0-or-later)*: referensi protokol socket TCP addon Blender (`port 9876`), eksekusi `bpy`, integrasi asset library, dan modul keamanan AST `safe_mode.py`.
+1. **[ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)** *(GPL-3.0-or-later)*: referensi protokol socket TCP addon Blender (`port 9876`), file `addon/addon.py`, eksekusi `bpy`, integrasi asset library, dan modul keamanan AST `safe_mode.py`.
 2. **[seehiong/blender-mcp-bridge](https://github.com/seehiong/blender-mcp-bridge)** *(MIT)*: referensi pola Streamable HTTP `/mcp` untuk konektor remote, structured modeling & 3D-print checks, session recording, serta knowledge base `design_rules.py` dan `data/design-rules.json`.
 
 ---
