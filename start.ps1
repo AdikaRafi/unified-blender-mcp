@@ -19,20 +19,36 @@ if ($Provider -eq "ngrok" -and -not (Get-Command ngrok -ErrorAction SilentlyCont
     exit 1
 }
 
-$mcpArgs = @("run", "--with", "mcp>=1.26.0,<2", "$dir\unified_mcp.py", "--transport", "http", "--port", "$Port", "--blender-port", "$BlenderPort")
+$mcpArgs = @(
+    "run",
+    "--with", '"mcp>=1.26.0,<2"',
+    "unified_mcp.py",
+    "--transport", "http",
+    "--port", "$Port",
+    "--blender-port", "$BlenderPort"
+)
 if ($SecretPath) { $mcpArgs += "--secret-path" }
-if ($Record) { $mcpArgs += @("--record", $Record) }
+if ($Record) { $mcpArgs += @("--record", "`"$Record`"") }
 
 if ($Provider -eq "local") {
-    & uv @mcpArgs
-    exit $LASTEXITCODE
+    Push-Location $dir
+    try {
+        & uv run --with "mcp>=1.26.0,<2" unified_mcp.py --transport http --port "$Port" --blender-port "$BlenderPort" $(if ($SecretPath) { "--secret-path" }) $(if ($Record) { "--record"; $Record })
+        exit $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
 }
 
 Write-Host "Menjalankan Unified Blender MCP di 127.0.0.1:$Port -> Blender 127.0.0.1:$BlenderPort ..." -ForegroundColor Green
-$proc = Start-Process -FilePath "uv" -ArgumentList $mcpArgs -NoNewWindow -PassThru
+$proc = Start-Process -FilePath "uv" -ArgumentList $mcpArgs -WorkingDirectory $dir -NoNewWindow -PassThru
 
 try {
-    Start-Sleep -Seconds 2
+    Start-Sleep -Seconds 3
+    if ($proc.HasExited) {
+        Write-Host "ERROR: unified_mcp.py gagal start (exit code $($proc.ExitCode)). Cek output di atas." -ForegroundColor Red
+        exit 1
+    }
     if ($Provider -eq "cloudflare") {
         Write-Host "Cloudflare Quick Tunnel aktif -> paste https://<domain>.trycloudflare.com/mcp ke Gemini/ChatGPT/n8n" -ForegroundColor Cyan
         cloudflared tunnel --url "http://127.0.0.1:$Port"
