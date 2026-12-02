@@ -6,10 +6,18 @@
 
 ## Quickstart
 
-### Prasyarat
-- **Blender** dengan addon **MCP for Blender** aktif di port `9876` (`N` > tab **MCP for Blender** > **Start MCP Server**).
-- **[uv](https://docs.astral.sh/uv/)** untuk menjalankan `unified_mcp.py` tanpa pip install global.
-- **`cloudflared`** (gratis tanpa akun) atau **`ngrok`** jika ingin dipakai lewat Remote Connector (Gemini Web / ChatGPT / n8n).
+### Prasyarat & Install Addon Blender (Sudah Termasuk di Repo)
+1. Clone repo ini:
+   ```powershell
+   git clone https://github.com/AdikaRafi/unified-blender-mcp.git
+   cd unified-blender-mcp
+   ```
+2. **Install Addon di Blender** (hanya sekali):
+   - Buka Blender > **Edit > Preferences > Add-ons > Install from Disk...** (ikon panah kanan atas di Blender 4.2+ atau tombol **Install...** di Blender 3.x/4.1).
+   - Pilih file `addon/addon.py` dari repo ini.
+   - Centang **Interface: MCP for Blender** untuk mengaktifkannya.
+   - Di 3D Viewport tekan `N` > tab **MCP for Blender** > pastikan server aktif di port `9876` (**Start MCP Server**).
+3. Install **[uv](https://docs.astral.sh/uv/)** dan **`cloudflared`** (gratis tanpa akun) atau **`ngrok`** jika dipakai lewat Remote Connector (Gemini Web / ChatGPT / n8n):
 
 ```powershell
 # Install uv & cloudflared di Windows (sekali saja)
@@ -145,6 +153,8 @@ Semua tool terstruktur (`create_primitive`, `transform_object`, `add_modifier`, 
 
 ```text
 unified-blender-mcp/
+├── addon/
+│   └── addon.py             # Addon Blender siap install (TCP port 9876, dari mcp-for-blender)
 ├── unified_mcp.py           # Server MCP utama (stdio + Streamable HTTP /mcp, 15 tools)
 ├── start.ps1                # Launcher 1-klik + Cloudflare Tunnel / ngrok
 ├── pyproject.toml           # Metadata paket & dependency (mcp>=1.26.0,<2)
