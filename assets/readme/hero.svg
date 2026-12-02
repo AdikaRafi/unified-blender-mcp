@@ -1,72 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Unified Blender MCP — Single-port Blender MCP server for Gemini Web, Claude, Cursor, ChatGPT, and n8n">
-  <title>Unified Blender MCP — Single-port Blender MCP Server</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="100%" stop-color="#141B26"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#EA7600"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
-    </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1F2937" stroke-width="1" opacity="0.55"/>
-    </pattern>
-    <clipPath id="cardClip">
-      <rect width="1200" height="360" rx="20"/>
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Unified Blender MCP — Single-port Blender MCP server for Gemini Web, ChatGPT, Claude, Cursor, Antigravity, and n8n">
+  <title>Unified Blender MCP</title>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="360" fill="url(#bg)"/>
-    <rect width="1200" height="360" fill="url(#grid)" opacity="0.6"/>
-    <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
-  </g>
-  <rect x="1" y="1" width="1198" height="358" rx="19" fill="none" stroke="#2A3444" stroke-width="2"/>
+  <!-- Blender 4.x native dark slate canvas (2 neutrals + 1 Blender orange accent) -->
+  <rect width="1200" height="320" rx="14" fill="#181818" stroke="#333333" stroke-width="1.5"/>
 
-  <!-- Left: Title & Value (safe width <= 630px, right card starts at x=734) -->
+  <!-- Left column (x=52..670, 618px safe text width, 48px gutter before right panel) -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <rect x="52" y="46" width="388" height="38" rx="19" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="76" cy="65" r="6" fill="#34D399"/>
-    <text x="94" y="72" fill="#E2E8F0" font-size="18" font-weight="600">1 PORT · 0 TELEMETRY · SAFE MODE</text>
+    <!-- Blender-native 3D axis mark (X/Y/Z origin cue, not generic AI icon) -->
+    <g transform="translate(52, 50)">
+      <rect width="38" height="38" rx="8" fill="#242424" stroke="#3A3A3A" stroke-width="1.5"/>
+      <polygon points="19,8 30,14.5 30,25.5 19,32 8,25.5 8,14.5" fill="none" stroke="#E87D0D" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="19" y1="19" x2="19" y2="32" stroke="#E87D0D" stroke-width="1.8"/>
+      <line x1="19" y1="19" x2="30" y2="14.5" stroke="#E87D0D" stroke-width="1.8"/>
+      <line x1="19" y1="19" x2="8" y2="14.5" stroke="#E87D0D" stroke-width="1.8"/>
+    </g>
 
-    <text x="52" y="148" fill="#F8FAFC" font-size="52" font-weight="800" letter-spacing="-0.5">Unified Blender MCP</text>
-    <text x="52" y="192" fill="#CBD5E1" font-size="21" font-weight="400">Satu port Blender (9876) untuk eksekusi bpy, modeling,</text>
-    <text x="52" y="224" fill="#94A3B8" font-size="20" font-weight="400">3D-print checks, dan connector Gemini / Claude / n8n.</text>
+    <text x="104" y="77" fill="#A6A6A6" font-size="18" font-weight="600">Blender MCP Server</text>
 
-    <!-- Bottom pills -->
-    <rect x="52" y="264" width="136" height="42" rx="10" fill="#1F2937" stroke="#EA7600" stroke-width="1.5"/>
-    <text x="120" y="291" text-anchor="middle" fill="#FDBA74" font-size="18" font-weight="700">15 Tools</text>
+    <text x="52" y="148" fill="#F5F5F5" font-size="48" font-weight="800" letter-spacing="-0.6">Unified Blender MCP</text>
 
-    <rect x="202" y="264" width="204" height="42" rx="10" fill="#1F2937" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="304" y="291" text-anchor="middle" fill="#7DD3FC" font-size="18" font-weight="700">stdio + HTTP /mcp</text>
+    <text x="52" y="190" fill="#D4D4D4" font-size="21" font-weight="400">Gabungan mcp-for-blender dan blender-mcp-bridge</text>
+    <text x="52" y="220" fill="#A6A6A6" font-size="20" font-weight="400">dalam satu port Blender (9876), tanpa telemetry.</text>
 
-    <rect x="420" y="264" width="222" height="42" rx="10" fill="#1F2937" stroke="#34D399" stroke-width="1.5"/>
-    <text x="531" y="291" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="700">760 3D-Print Rules</text>
+    <!-- Clean typographic spec line (no capsule clutter) -->
+    <line x1="52" y1="248" x2="650" y2="248" stroke="#2E2E2E" stroke-width="1.5"/>
+    <text x="52" y="280" fill="#E87D0D" font-size="19" font-weight="700">15 Tools</text>
+    <text x="148" y="280" fill="#555555" font-size="19">/</text>
+    <text x="168" y="280" fill="#E5E5E5" font-size="19" font-weight="600">stdio + HTTP /mcp</text>
+    <text x="366" y="280" fill="#555555" font-size="19">/</text>
+    <text x="386" y="280" fill="#E5E5E5" font-size="19" font-weight="600">760 3D-Print Rules</text>
+    <text x="576" y="280" fill="#555555" font-size="19">/</text>
+    <text x="596" y="280" fill="#E5E5E5" font-size="19" font-weight="600">AST Safe</text>
   </g>
 
-  <!-- Right: Live Route Specimen Card -->
-  <g transform="translate(734, 46)">
-    <rect width="414" height="268" rx="16" fill="#0B0F17" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="24" cy="24" r="6" fill="#EF4444"/>
-    <circle cx="44" cy="24" r="6" fill="#F59E0B"/>
-    <circle cx="64" cy="24" r="6" fill="#10B981"/>
-    <text x="86" y="30" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">unified_mcp.py</text>
-    <line x1="0" y1="46" x2="414" y2="46" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Right column: Blender-style Properties / Route Panel (x=720..1148, w=428) -->
+  <g transform="translate(720, 40)">
+    <rect width="428" height="240" rx="10" fill="#222222" stroke="#3A3A3A" stroke-width="1.5"/>
+    <rect width="428" height="42" rx="10" fill="#2B2B2B"/>
+    <rect x="0" y="32" width="428" height="10" fill="#2B2B2B"/>
+    <line x1="0" y1="42" x2="428" y2="42" stroke="#3A3A3A" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#D4D4D4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">Transport Routing</text>
 
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
-      <text x="22" y="84" fill="#38BDF8">AI Clients</text>
-      <text x="148" y="84" fill="#94A3B8">Gemini / Claude / n8n</text>
+      <text x="20" y="82" fill="#A6A6A6">Clients</text>
+      <text x="136" y="82" fill="#F2F2F2">Gemini, Claude, n8n</text>
 
-      <text x="22" y="124" fill="#64748B">  ↓ HTTPS Tunnel / stdio</text>
+      <line x1="20" y1="100" x2="408" y2="100" stroke="#2F2F2F" stroke-width="1"/>
 
-      <text x="22" y="164" fill="#34D399">MCP Bridge</text>
-      <text x="148" y="164" fill="#E2E8F0">127.0.0.1:9878/mcp</text>
+      <text x="20" y="132" fill="#A6A6A6">Bridge</text>
+      <text x="136" y="132" fill="#F2F2F2">127.0.0.1:9878/mcp</text>
 
-      <text x="22" y="204" fill="#64748B">  ↓ AST safe_mode + JSON</text>
+      <line x1="20" y1="150" x2="408" y2="150" stroke="#2F2F2F" stroke-width="1"/>
 
-      <text x="22" y="242" fill="#EA7600">Blender</text>
-      <text x="148" y="242" fill="#FDBA74">127.0.0.1:9876 (TCP)</text>
+      <text x="20" y="182" fill="#A6A6A6">Guard</text>
+      <text x="136" y="182" fill="#D4D4D4">safe_mode.py (ON)</text>
+
+      <line x1="20" y1="200" x2="408" y2="200" stroke="#2F2F2F" stroke-width="1"/>
+
+      <text x="20" y="226" fill="#A6A6A6">Blender</text>
+      <text x="136" y="226" fill="#E87D0D" font-weight="700">127.0.0.1:9876 TCP</text>
     </g>
   </g>
 </svg>
